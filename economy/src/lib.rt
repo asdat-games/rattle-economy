@@ -1,0 +1,53 @@
+// Two players, one recipe. Player 1 trades with player 2 at an agreed price.
+// kind: 1 craft, 2 dismantle, 3 sell one blade. actor: 1 or 2.
+#[total]
+pub fn step(
+    ore1: u64, blades1: u64, coins1: u64, ore2: u64, blades2: u64, coins2: u64, last: u64,
+    id: u64, kind: u64, actor: u64, price: u64,
+) -> (u64, u64, u64, u64, u64, u64, u64, u64)
+    ensures { result.2 + result.5 ≡ coins1 + coins2 }
+    ensures material { result.0 + 3 * result.1 + result.3 + 3 * result.4 ≡ ore1 + 3 * blades1 + ore2 + 3 * blades2 }
+    ensures monotone { last ≤ result.6 }
+    ensures status { result.7 ≤ 1 }
+    ensures replay { id ≤ last → result.7 ≡ 0 }
+    ensures commit { result.7 ≡ 1 → result.6 ≡ id }
+    ensures atomic { result.7 ≡ 0 → (result.0 ≡ ore1) × (result.1 ≡ blades1) × (result.2 ≡ coins1) × (result.3 ≡ ore2) × (result.4 ≡ blades2) × (result.5 ≡ coins2) × (result.6 ≡ last) }
+{
+    let reject = (ore1, blades1, coins1, ore2, blades2, coins2, last, 0);
+    if id <= last {
+        return reject;
+    }
+    if kind == 1 {
+        if price != 0 {
+            return reject;
+        }
+        if actor == 1 && ore1 >= 3 && blades1 < u64::MAX {
+            return (ore1 - 3, blades1 + 1, coins1, ore2, blades2, coins2, id, 1);
+        }
+        if actor == 2 && ore2 >= 3 && blades2 < u64::MAX {
+            return (ore1, blades1, coins1, ore2 - 3, blades2 + 1, coins2, id, 1);
+        }
+        return reject;
+    }
+    if kind == 2 {
+        if price != 0 {
+            return reject;
+        }
+        if actor == 1 && blades1 > 0 && ore1 <= u64::MAX - 3 {
+            return (ore1 + 3, blades1 - 1, coins1, ore2, blades2, coins2, id, 1);
+        }
+        if actor == 2 && blades2 > 0 && ore2 <= u64::MAX - 3 {
+            return (ore1, blades1, coins1, ore2 + 3, blades2 - 1, coins2, id, 1);
+        }
+        return reject;
+    }
+    if kind == 3 && price > 0 {
+        if actor == 1 && blades1 > 0 && blades2 < u64::MAX && coins2 >= price && coins1 <= u64::MAX - price {
+            return (ore1, blades1 - 1, coins1 + price, ore2, blades2 + 1, coins2 - price, id, 1);
+        }
+        if actor == 2 && blades2 > 0 && blades1 < u64::MAX && coins1 >= price && coins2 <= u64::MAX - price {
+            return (ore1, blades1 + 1, coins1 - price, ore2, blades2 - 1, coins2 + price, id, 1);
+        }
+    }
+    reject
+}

@@ -1,0 +1,19 @@
+economy overflow_or_no_return UNSAT
+economy source_contracts_and_ranges UNSAT
+economy coins UNSAT
+economy material UNSAT
+economy player1_op1 UNSAT
+economy player1_op2 UNSAT
+economy player1_op3 UNSAT
+economy player2_op1 UNSAT
+economy player2_op2 UNSAT
+economy player2_op3 UNSAT
+economy admission UNSAT
+economy source_matches_mir UNSAT
+economy ranges UNSAT
+economy atomic UNSAT
+economy watermark UNSAT
+economy replay UNSAT
+Replay fixtures passed
+caught economy/material: ore1 - 3 -> ore1 - 2
+caught economy/coins: coins2 - price -> coins2

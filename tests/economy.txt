@@ -1,0 +1,7 @@
+1 craft 1 0
+2 sell 1 8
+2 sell 1 8
+3 dismantle 2 0
+4 dismantle 2 0
+5 craft 2 0
+6 sell 2 8
