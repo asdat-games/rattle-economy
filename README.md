@@ -1,6 +1,6 @@
 # Rattle Economy
 
-[![Symbolic checks](https://github.com/asdat-games/rattle-economy/actions/workflows/check.yml/badge.svg)](https://github.com/asdat-games/rattle-economy/actions/workflows/check.yml) · [Native Rattle runs](https://github.com/asdat-games/rattle-economy/actions/workflows/native.yml) · [Apache 2.0](LICENSE)
+[All Rattle projects](https://github.com/asdat/awesome-rattle) · [![Symbolic checks](https://github.com/asdat-games/rattle-economy/actions/workflows/check.yml/badge.svg)](https://github.com/asdat-games/rattle-economy/actions/workflows/check.yml) · [Native Rattle runs](https://github.com/asdat-games/rattle-economy/actions/workflows/native.yml) · [Apache 2.0](LICENSE)
 
 Can two players create resources by repeatedly crafting, selling and dismantling a blade? This kernel models a blade as three units of ore and checks conservation of both material and coins.
 
