@@ -15,5 +15,5 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: asdat/setup-rattle@3627c74671e6cdea1a25ac356f5415f422142482 # v1.1.0
+      - uses: asdat/setup-rattle@9b1f17df2d49741d699b404ca78663045e52c96c # v1.1.1 release candidate
       - run: ./native.sh
